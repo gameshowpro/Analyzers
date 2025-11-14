@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="GameShowPro.Analyzers.a796668a-e607-4894-a643-4cb6bf8e7342" Version="1.0.0" Language="en-US" Publisher="Barjonas LLC"/>
+    <DisplayName>GameShowPro Analyzers</DisplayName>
+    <Description xml:space="preserve">A collection of Roslyn analyzers and code fixes for GameShowPro projects. Includes the UseField analyzer which detects properties with backing fields and suggests refactoring them to use the C# 13.0 'field' keyword.</Description>
+    <License>LICENSE.txt</License>
+    <Tags>roslyn, analyzers, csharp, code-analysis, field-keyword, refactoring</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.5,)" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="GameShowPro.Analyzers" Path="|GameShowPro.Analyzers|"/>
+    <Asset Type="Microsoft.VisualStudio.Analyzer" d:Source="Project" d:ProjectName="GameShowPro.Analyzers" Path="|GameShowPro.Analyzers|"/>
+    <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="GameShowPro.Analyzers.CodeFixes" Path="|GameShowPro.Analyzers.CodeFixes|"/>
+    <Asset Type="Microsoft.VisualStudio.Analyzer" d:Source="Project" d:ProjectName="GameShowPro.Analyzers.CodeFixes" Path="|GameShowPro.Analyzers.CodeFixes|"/>
+  </Assets>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)" DisplayName="Visual Studio core editor" />
+    <Prerequisite Id="Microsoft.VisualStudio.Component.Roslyn.LanguageServices" Version="[17.0,)" DisplayName="Roslyn Language Services" />
+  </Prerequisites>
+</PackageManifest>

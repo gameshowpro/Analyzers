@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Analyzers/GameShowPro.Analyzers.csproj" />
+  <Project Path="CodeFixes/GameShowPro.Analyzers.CodeFixes.csproj" />
+  <Project Path="Test/GameShowPro.Analyzers.Test.csproj" />
+  <Project Path="Package/GameShowPro.Analyzers.Package.csproj" />
+  <Project Path="Vsix/GameShowPro.Analyzers.Vsix.csproj" />
+</Solution>

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+	  <LangVersion>preview</LangVersion>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>GameShowPro.Analyzers</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Authors>Hamish Barjonas</Authors>
+    <Company>Barjonas LLC</Company>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/GameShowPro/Analyzers</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/GameShowPro/Analyzers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <Description>A collection of Roslyn analyzers and code fixes for GameShowPro projects. Currently includes the UseField analyzer which detects properties with backing fields and suggests refactoring them to use the C# 13.0 'field' keyword for cleaner, more maintainable code.</Description>
+    <PackageReleaseNotes>
+      v1.0.0
+      - Initial release
+      - UseField analyzer: Detects properties with backing fields that can be converted to use the 'field' keyword
+      - Supports common backing field naming patterns (_fieldName, _FieldName, fieldName)
+      - Code fix provider to automatically refactor properties to use 'field' keyword
+      - Compatible with C# 8.0+ projects (code fix requires C# 13.0+)
+    </PackageReleaseNotes>
+    <Copyright>Copyright © Barjonas LLC 2025</Copyright>
+    <PackageTags>roslyn;analyzers;csharp;code-analysis;field-keyword;refactoring;gameshow;gameshowpro</PackageTags>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <NoPackageAnalysis>true</NoPackageAnalysis>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_AddAnalyzersToOutput</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CodeFixes\GameShowPro.Analyzers.CodeFixes.csproj" />
+    <ProjectReference Include="..\Analyzers\GameShowPro.Analyzers.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Update="tools\*.ps1" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <Target Name="_AddAnalyzersToOutput">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(OutputPath)\GameShowPro.Analyzers.dll" PackagePath="analyzers/dotnet/cs" />
+      <TfmSpecificPackageFile Include="$(OutputPath)\GameShowPro.Analyzers.CodeFixes.dll" PackagePath="analyzers/dotnet/cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>
