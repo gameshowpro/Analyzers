@@ -3,7 +3,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using VerifyCS = GameShowPro.Analyzers.Test.Verifiers.CSharpCodeFixVerifier<
     GameShowPro.Analyzers.UseFieldKeywordAnalyzer,
     GameShowPro.Analyzers.CodeFixes.UseFieldKeywordCodeFixProvider>;
-using Microsoft.CodeAnalysis.Testing;
+
+[assembly: Parallelize(Scope = ExecutionScope.MethodLevel)]
 
 namespace GameShowPro.Analyzers.Test;
 

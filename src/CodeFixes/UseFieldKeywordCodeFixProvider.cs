@@ -261,12 +261,12 @@ public class UseFieldKeywordCodeFixProvider : CodeFixProvider
     private IFieldSymbol FindBackingField(PropertyDeclarationSyntax propertyDeclaration, 
         IPropertySymbol propertySymbol, INamedTypeSymbol containingType, SemanticModel semanticModel)
     {
-        string[] potentialFieldNames = new[]
-        {
+        string[] potentialFieldNames =
+        [
             "_" + char.ToLowerInvariant(propertySymbol.Name[0]) + propertySymbol.Name.Substring(1),
             "_" + propertySymbol.Name,
             char.ToLowerInvariant(propertySymbol.Name[0]) + propertySymbol.Name.Substring(1)
-        };
+        ];
 
         foreach (string fieldName in potentialFieldNames)
         {
